@@ -41,8 +41,10 @@
     figure { margin: 18px 0 0; }
     figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--shot); }
     figcaption { margin-top: 8px; color: var(--muted); font-size: 0.88rem; }
-    footer { padding-top: 32px; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 6px; }
-    footer .email { color: var(--muted); font-size: 0.95rem; }
+    footer { padding-top: 32px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 24px; font-size: 0.95rem; }
+    footer a { text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    footer .email { color: var(--muted); }
     @media (max-width: 540px) {
       body { font-size: 16px; }
       main { padding: 48px 16px 48px; }
@@ -80,7 +82,7 @@
 
   <footer>
     <a href="/" target="_blank" rel="noopener">Check out the rest of my cool website →</a>
-    <span class="email"><a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></span>
+    <a class="email" href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>
   </footer>
 </main>
 <script src="/js/analytics.js" defer></script>
