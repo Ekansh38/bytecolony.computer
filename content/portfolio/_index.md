@@ -15,7 +15,7 @@ items:
     links:
       - label: "Read online"
         url: "/writing/the-cpu/"
-      - label: "Self-published draft (PDF)"
+      - label: "Print layout (PDF)"
         url: "/assets/the-cpu-explainer-book.pdf"
   - title: "byte-space"
     meta: "Software, Grades 7-8, 2026"
@@ -31,7 +31,7 @@ items:
         url: "https://github.com/ekansh38/corn-coins"
   - title: "Think, Create, Code"
     meta: "Coding activity, Grade 6, 2025"
-    line: "A coding activity I hosted to teach kids around my age how to code and think critically. It ran for 2 seasons, from February to June, with 15+ students."
+    line: "A coding activity I hosted to teach kids around my age how to code and think critically. It ran for 2 seasons, from February to June, with 10+ students."
     after: "Again, I didn't really know what I was doing, and I think I could have done so much better. Towards the end of Grade 8 I'm hoping to host a hands-on robotics workshop to redeem myself. (Sadly, they didn't give me permission to take photos during the classes.)"
     links:
       - label: "Class slides (PDF)"
