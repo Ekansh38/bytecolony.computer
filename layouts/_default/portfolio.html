@@ -1,0 +1,44 @@
+{{ define "main" }}
+<style>
+  .pf-head { margin-bottom: 40px; }
+  .pf-head h1 { margin: 0; }
+  .pf-list { list-style: none; margin: 0; padding: 0; }
+  .pf-item { padding: 26px 0; border-top: 1px solid var(--border); }
+  .pf-item:last-child { border-bottom: 1px solid var(--border); }
+  .pf-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .pf-title { font-weight: 700; font-size: 1.15rem; color: var(--fg); }
+  .pf-meta { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+  .pf-line { margin: 8px 0 12px; line-height: 1.65; color: color-mix(in srgb, var(--fg) 80%, var(--muted)); }
+  .pf-links { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 0.92rem; }
+  .pf-foot { margin-top: 40px; display: flex; flex-direction: column; gap: 10px; }
+  .pf-email { color: var(--muted); }
+  .pf-email a { color: var(--fg); }
+</style>
+
+<div class="pf-head">
+  <h1>{{ .Title }}</h1>
+</div>
+
+<ul class="pf-list">
+  {{ range .Params.items }}
+  <li class="pf-item">
+    <div class="pf-top">
+      <span class="pf-title">{{ .title }}</span>
+      <span class="pf-meta">{{ .meta }}</span>
+    </div>
+    <p class="pf-line">{{ .line }}</p>
+    <div class="pf-links">
+      {{ range .links }}
+      {{ $external := hasPrefix .url "http" }}
+      <a href="{{ .url }}"{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .label }}</a>
+      {{ end }}
+    </div>
+  </li>
+  {{ end }}
+</ul>
+
+<div class="pf-foot">
+  <a href="/">Check out the rest of my cool website</a>
+  <span class="pf-email"><a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></span>
+</div>
+{{ end }}
