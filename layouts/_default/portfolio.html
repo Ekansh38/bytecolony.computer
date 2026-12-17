@@ -1,44 +1,88 @@
-{{ define "main" }}
-<style>
-  .pf-head { margin-bottom: 40px; }
-  .pf-head h1 { margin: 0; }
-  .pf-list { list-style: none; margin: 0; padding: 0; }
-  .pf-item { padding: 26px 0; border-top: 1px solid var(--border); }
-  .pf-item:last-child { border-bottom: 1px solid var(--border); }
-  .pf-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
-  .pf-title { font-weight: 700; font-size: 1.15rem; color: var(--fg); }
-  .pf-meta { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
-  .pf-line { margin: 8px 0 12px; line-height: 1.65; color: color-mix(in srgb, var(--fg) 80%, var(--muted)); }
-  .pf-links { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 0.92rem; }
-  .pf-foot { margin-top: 40px; display: flex; flex-direction: column; gap: 10px; }
-  .pf-email { color: var(--muted); }
-  .pf-email a { color: var(--fg); }
-</style>
-
-<div class="pf-head">
+{{/* Standalone on purpose: no baseof, no header, no theme. This page is
+     handed to admissions as a link, so it reads as a plain document. */}}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ .Title }}</title>
+  <meta name="description" content="{{ .Params.description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    :root {
+      --bg: #fdfdfc; --fg: #1c1c1e; --body: #3a3a3e; --muted: #808086;
+      --rule: #e6e6e3; --link: #1f4fbf; --shot: #f2f2f0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #161618; --fg: #f2f2f0; --body: #c9c9cc; --muted: #8b8b92;
+        --rule: #2c2c30; --link: #8fb0ff; --shot: #222226;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--body);
+      font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+    main { max-width: 680px; margin: 0 auto; padding: 72px 24px 64px; }
+    h1 { margin: 0 0 48px; color: var(--fg); font-size: 2rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; }
+    a { color: var(--link); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--link) 35%, transparent); text-underline-offset: 3px; }
+    a:hover { text-decoration-color: currentColor; }
+    section { padding: 32px 0; border-top: 1px solid var(--rule); }
+    h2 { margin: 0 0 10px; color: var(--fg); font-size: 1.15rem; font-weight: 600; line-height: 1.4; }
+    h2 .meta { color: var(--muted); font-weight: 400; font-size: 0.95rem; margin-left: 6px; }
+    p { margin: 0 0 12px; }
+    .links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 4px; font-size: 0.95rem; }
+    details { margin-top: 14px; }
+    summary { cursor: pointer; color: var(--muted); font-size: 0.95rem; width: max-content; }
+    summary:hover { color: var(--fg); }
+    figure { margin: 18px 0 0; }
+    figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--shot); }
+    figcaption { margin-top: 8px; color: var(--muted); font-size: 0.88rem; }
+    footer { padding-top: 32px; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 6px; }
+    footer .email { color: var(--muted); font-size: 0.95rem; }
+    @media (max-width: 540px) {
+      body { font-size: 16px; }
+      main { padding: 48px 16px 48px; }
+      h1 { font-size: 1.7rem; margin-bottom: 32px; }
+      section { padding: 26px 0; }
+      h2 .meta { display: block; margin: 2px 0 0; }
+    }
+  </style>
+</head>
+<body>
+<main>
   <h1>{{ .Title }}</h1>
-</div>
 
-<ul class="pf-list">
   {{ range .Params.items }}
-  <li class="pf-item">
-    <div class="pf-top">
-      <span class="pf-title">{{ .title }}</span>
-      <span class="pf-meta">{{ .meta }}</span>
+  <section>
+    <h2>{{ .title }} <span class="meta">({{ .meta }})</span></h2>
+    <p>{{ .line }}</p>
+    {{ with .after }}<p>{{ . }}</p>{{ end }}
+    <div class="links">
+      {{ range .links }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .label }}</a>{{ end }}
     </div>
-    <p class="pf-line">{{ .line }}</p>
-    <div class="pf-links">
-      {{ range .links }}
-      {{ $external := hasPrefix .url "http" }}
-      <a href="{{ .url }}"{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .label }}</a>
+    {{ with .details }}
+    <details>
+      <summary>Details</summary>
+      {{ range . }}
+      <figure>
+        <a href="{{ .src }}" target="_blank" rel="noopener"><img src="{{ .src }}" alt="{{ .alt }}" loading="lazy"></a>
+        <figcaption>{{ .caption }}</figcaption>
+      </figure>
       {{ end }}
-    </div>
-  </li>
+    </details>
+    {{ end }}
+  </section>
   {{ end }}
-</ul>
 
-<div class="pf-foot">
-  <a href="/">Check out the rest of my cool website</a>
-  <span class="pf-email"><a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></span>
-</div>
-{{ end }}
+  <footer>
+    <a href="/" target="_blank" rel="noopener">Check out the rest of my cool website →</a>
+    <span class="email"><a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></span>
+  </footer>
+</main>
+<script src="/js/analytics.js" defer></script>
+</body>
+</html>
